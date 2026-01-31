@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flyttstädning Stockholm | Hemrent - 50% RUT-avdrag</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --primary-light: #2c5282;
+            --accent: #d4a574;
+            --accent-hover: #b88d5e;
+            --text: #2d3748;
+            --text-light: #718096;
+            --bg: #ffffff;
+            --bg-cream: #faf8f5;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* Reuse navigation styles from index */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .cta-button {
+            background: var(--accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu { display: none; }
+
+        /* Page Header */
+        .page-header {
+            margin-top: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Content Section */
+        .content-section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .content-section h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .content-section h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        .content-section p {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .highlight-box {
+            background: var(--bg-cream);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight-box strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .feature-icon {
+            color: var(--accent);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: #fff5f5;
+            border: 1px solid #feb2b2;
+            color: #c53030;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .warning-box strong {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* CTA Box */
+        .cta-box {
+            background: var(--primary);
+            color: white;
+            padding: 3rem;
+            border-radius: 16px;
+            text-align: center;
+            margin: 4rem 0;
+        }
+
+        .cta-box h2 {
+            color: white !important;
+            margin-bottom: 1rem !important;
+        }
+
+        .cta-box .cta-button {
+            background: var(--accent);
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a202c;
+            color: white;
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #a0aec0;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover { color: var(--accent); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu { display: flex; }
+            .page-header h1 { font-size: 2rem; }
+            .feature-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">H</div>
+                Hemrent
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Hem</a></li>
+                <li><a href="dodsbo-kopes.html">Dödsbo köpes</a></li>
+                <li><a href="dodsbo-saljes.html">Sälja dödsbo</a></li>
+                <li><a href="flyttstadning.html">Flyttstädning</a></li>
+                <li><a href="dodsbo-sanering.html">Sanering</a></li>
+                <li><a href="boka.html" class="cta-button">Boka hembesök</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Flyttstädning Stockholm</h1>
+        <p>Professionell flyttstädning med skriftlig garanti. Fasta priser och 50% RUT-avdrag direkt på fakturan.</p>
+    </header>
+
+    <main class="content-section">
+        <p>Vi hjälper privatpersoner, företag, mäklare, kommuner, föreningar och organisationer med flyttstädning i hela Stockholms län med omnejd. Förutom flyttstädning i Stockholm ombesörjer vi även en rad andra tjänster såsom flytthjälp, packning, tömning av förråd, grovstädning, värdering och försäljning/röjning av dödsbo, sanering och storstädning.</p>
+
+        <div class="highlight-box">
+            <strong>💰 50% RUT-avdrag</strong>
+            Nu får du 50% avdrag direkt på fakturan. Avdraget gäller endast för arbetskostnaden och privatpersoner.
+        </div>
+
+        <h2>Varför välja vår flyttstädning?</h2>
+        
+        <div class="feature-grid">
+            <div class="feature-item">
+                <span class="feature-icon">✓</span>
+                <div>
+                    <strong>Fasta kvm-priser</strong>
+                    <p>Transparenta priser utan överraskningar</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">✓</span>
+                <div>
+                    <strong>Material ingår</strong>
+                    <p>Vi tillhandahåller all utrustning och rengöringsmedel</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">✓</span>
+                <div>
+                    <strong>Skriftlig garanti</strong>
+                    <p>Garanti på utfört arbete - vi åtgärdar utan kostnad</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">✓</span>
+                <div>
+                    <strong>F-skattesedel</strong>
+                    <p>Godkända av Skatteverket och registrerade på Bolagsverket</p>
+                </div>
+            </div>
+        </div>
+
+        <h2>Totalrengöring vid flytt</h2>
+        <p>En flyttstädning är en totalrengöring av en bostad och kräver mycket omfattande städning. Kraven på flyttstädning är mycket höga. Städningen är en del i överlåtelsen och har inte annat avtalats ska bostaden vara väl städad vid köparens tillträde.</p>
+        
+        <p>Det är vanligt att tvist uppstår mellan avflyttande och inflyttande hyresgäst samt köpare/säljare om resultatet på städningen. Genom att anlita oss sparar du tid och får garanti på utfört arbete.</p>
+
+        <h3>Dödsbostädning</h3>
+        <p>Behöver du hjälp med dödsbostädning i Stockholms län? Vi utför även alla tjänster inom dödsbostädning – saneringsarbeten – grovstädning – röjning och bortforsling av kvarvarande gamla slitna möbler, grovsopor och allt annat.</p>
+
+        <div class="warning-box">
+            <strong>⚠️ Viktigt om skattereduktion för dödsbon</strong>
+            Observera att ett dödsbo kan endast få skattereduktion för arbeten som utförts före dödsfallet. Flyttstädning i samband med avveckling av dödsboet ger dock inte rätt till skattereduktion.
+        </div>
+
+        <p>Vi är inte en vanlig städfirma. Vi utför inte veckostädning eller kontorsstädning. Vi är experter på det vi gör. Grovstädning, grovsopor och sanering är vårt expertisområde. Vi tar emot beställningar i hela Stockholms län med omnejd.</p>
+
+        <p>Vi står gärna till tjänst när du behöver hjälp med flyttstädning av dödsbon i Stockholm. Vi har tusentals nöjda kunder genom åren.</p>
+
+        <div class="cta-box">
+            <h2>Boka flyttstädning idag</h2>
+            <p>Ring eller boka ett kostnadsfritt hembesök för en exakt offert.</p>
+            <a href="tel:087519404" class="cta-button">Ring 08-751 94 04</a>
+            <br><br>
+            <a href="boka.html" style="color: var(--accent); text-decoration: underline;">Eller boka hembesök online →</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="index.html">Hem</a>
+                <a href="dodsbo-kopes.html">Dödsbo köpes</a>
+                <a href="dodsbo-saljes.html">Sälja dödsbo</a>
+                <a href="kontakt.html">Kontakt</a>
+            </div>
+            <p>&copy; 2024 Hemrent AB | 08-751 94 04 | info@hemrent.com</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dödsbo Sanering Stockholm | Specialiserad Rening | Hemrent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --primary-light: #2c5282;
+            --accent: #d4a574;
+            --accent-hover: #b88d5e;
+            --text: #2d3748;
+            --text-light: #718096;
+            --bg-cream: #faf8f5;
+            --border: #e2e8f0;
+            --warning: #ed8936;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .cta-button {
+            background: var(--accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(rgba(30, 58, 95, 0.9), rgba(30, 58, 95, 0.8)), 
+                        url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1200&auto=format&fit=crop') center/cover;
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .emergency-badge {
+            display: inline-block;
+            background: var(--warning);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-alt {
+            background: var(--bg-cream);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .lead-text {
+            font-size: 1.25rem;
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+        }
+
+        .service-types {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .service-type {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid var(--accent);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-type h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .hazmat-warning {
+            background: #fffbeb;
+            border: 2px solid #f6e05e;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 3rem 0;
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .hazmat-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .hazmat-content h3 {
+            color: #975a16;
+            margin-bottom: 0.5rem;
+        }
+
+        .hazmat-content p {
+            color: #744210;
+        }
+
+        .equipment-list {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .equipment-list h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .equipment-list ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .equipment-list li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .testimonial-banner {
+            background: var(--primary);
+            color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .testimonial-banner p {
+            font-size: 1.25rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #1a202c;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .service-types { grid-template-columns: 1fr; }
+            .equipment-list ul { grid-template-columns: 1fr; }
+            .hazmat-warning { flex-direction: column; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">H</div>
+                Hemrent
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Hem</a></li>
+                <li><a href="dodsbo-kopes.html">Dödsbo köpes</a></li>
+                <li><a href="dodsbo-saljes.html">Sälja dödsbo</a></li>
+                <li><a href="flyttstadning.html">Flyttstädning</a></li>
+                <li><a href="dodsbo-sanering.html">Sanering</a></li>
+                <li><a href="boka.html" class="cta-button">Boka hembesök</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <span class="emergency-badge">🛡️ EXPERTER PÅ SANERING</span>
+        <h1>Sanering av dödsbo</h1>
+        <p>Söker du en saneringsfirma för rensning av ett dödsbo? Vi har 20 års erfarenhet av att sanera grovt nedsmutade bostäder, bortforsling av grovsopor och luktborttagning.</p>
+        <a href="tel:087519404" class="cta-button" style="font-size: 1.1rem; padding: 1rem 2rem;">
+            Ring 08-751 94 04
+        </a>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem;">
+                Sanering av dödsbon utförs på bostäder som är grovt nedsmutsade och luktar så illa att en vanlig städfirma inte kan iordningställa. Vi är specialister på dödsbosanering, sanering av nikotin och tobakslukt samt urin- och avföringsskador.
+            </p>
+
+            <h2>När behövs sanering?</h2>
+            <p class="lead-text">Vi hanterar komplexa saneringsuppdrag som kräver specialutrustning och expertis</p>
+
+            <div class="service-types">
+                <div class="service-type">
+                    <div class="service-icon">🏠</div>
+                    <h3>Dödsbosanering</h3>
+                    <p>Reningsarbeten vid grovt nedsmutsade dödsbon där det krävs mer än vanlig städning</p>
+                </div>
+                
+                <div class="service-type">
+                    <div class="service-icon">🚬</div>
+                    <h3>Tobaks/Nikotinsanering</h3>
+                    <p>Avancerad rengöring för att eliminera ingrodd tobakslukt och nikotinavlagringar</p>
+                </div>
+                
+                <div class="service-type">
+                    <div class="service-icon">🐕</div>
+                    <h3>Urin & Avföring</h3>
+                    <p>Sanering efter husdjur eller liknande skador med specialbehandling</p>
+                </div>
+            </div>
+
+            <div class="hazmat-warning">
+                <span class="hazmat-icon">⚠️</span>
+                <div class="hazmat-content">
+                    <h3>Viktigt om farligt avfall</h3>
+                    <p>Det är viktigt att sanering utförs av kunniga företag som har lång erfarenhet inom saneringsarbete eftersom vissa avfall kan innehålla farliga ämnen som anses vara skadliga. Vi har all skyddsutrustning för våra medarbetare och våra kunders säkerhet.</p>
+                </div>
+            </div>
+
+            <div class="equipment-list">
+                <h3>Vår utrustning och metoder</h3>
+                <ul>
+                    <li>Industriella ozonegeneratorer</li>
+                    <li>Hepa-filter och luftrenare</li>
+                    <li>Specialkem för nikotin och organiska lukter</li>
+                    <li>Täckning och skydd för möbler</li>
+                    <li>Sugmaskiner för vätskor</li>
+                    <li>Termisk fogning vid behov</li>
+                    <li>Certifierade desinfektionsmedel</li>
+                    <li>Fullständig skyddsutrustning (PPE)</li>
+                </ul>
+            </div>
+
+            <h2 style="margin-top: 4rem;">Skräddarsydda lösningar</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">
+                Vid omfattande saneringsarbete erbjuder vi även kompletterande tjänster för att återställa bostaden i fullt skick
+            </p>
+
+            <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">🏗️ Rivning & Bygg</h4>
+                        <ul style="list-style: none; color: var(--text-light);">
+                            <li>• Lättare rivningsarbeten</li>
+                            <li>• Borttagning av skadade ytskikt</li>
+                            <li>• Golvborttagning vid djupa skador</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">🎨 Måleri & Ytskikt</h4>
+                        <ul style="list-style: none; color: var(--text-light);">
+                            <li>• Målning efter sanering</li>
+                            <li>• Spackling av väggar och tak</li>
+                            <li>• Tapetsering vid behov</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-banner">
+                <p>"Vi har goda referenser från privatpersoner, jurister, advokater, bostadsrättsföreningar och stadsdelsförvaltningar i Stockholms stad."</p>
+                <strong>Vi lämnar alltid skriftlig garanti på vårt arbete.</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-alt">
+        <div class="container" style="text-align: center;">
+            <h2>Söker du en saneringsfirma i Stockholm?</h2>
+            <p style="font-size: 1.2rem; color: var(--text-light); max-width: 600px; margin: 0 auto 2rem;">
+                Kontakta oss gärna för ett kostnadsfritt besök. Vi bedömer omfattningen och ger dig en ärlig bedömning av vad som krävs.
+            </p>
+            <a href="boka.html" class="cta-button" style="font-size: 1.1rem; padding: 1rem 2.5rem;">
+                Boka kostnadsfritt besök
+            </a>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Behöver du akut hjälp?</h2>
+        <p style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 2rem;">Vi finns tillgängliga alla dagar 8-18 för rådgivning och bokning</p>
+        <a href="tel:087519404" class="cta-button" style="background: var(--accent); font-size: 1.3rem; padding: 1.2rem 3rem;">
+            Ring 08-751 94 04
+        </a>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Hemrent AB | Dödsbosanering i Stockholm | F-skatt & Försäkrade</p>
+    </footer>
+</body>
+</html>

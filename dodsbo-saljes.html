@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sälja Dödsbo Stockholm | Få Marknadspris Direkt | Hemrent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --primary-light: #2c5282;
+            --accent: #d4a574;
+            --accent-hover: #b88d5e;
+            --text: #2d3748;
+            --text-light: #718096;
+            --bg-cream: #faf8f5;
+            --border: #e2e8f0;
+            --success: #48bb78;
+            --danger: #f56565;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .cta-button {
+            background: var(--accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .hero-split {
+            margin-top: 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+
+        .hero-content {
+            background: var(--primary);
+            color: white;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-content .lead {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .benefit-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .benefit-list li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .benefit-list li::before {
+            content: '★';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 1.25rem;
+        }
+
+        .hero-image {
+            background: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&auto=format&fit=crop') center/cover;
+            position: relative;
+        }
+
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to left, rgba(0,0,0,0.2), transparent);
+        }
+
+        .comparison-section {
+            padding: 5rem 2rem;
+            background: var(--bg-cream);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .comparison-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-card.negative {
+            border-top: 4px solid var(--danger);
+        }
+
+        .comparison-card.positive {
+            border-top: 4px solid var(--success);
+        }
+
+        .comparison-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .comparison-card.negative h3 { color: var(--danger); }
+        .comparison-card.positive h3 { color: var(--success); }
+
+        .comparison-card ul {
+            list-style: none;
+        }
+
+        .comparison-card li {
+            padding: 0.75rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-light);
+        }
+
+        .comparison-card.negative li::before {
+            content: '×';
+            position: absolute;
+            left: 0;
+            color: var(--danger);
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .comparison-card.positive li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .process-steps {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step-card {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .step-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .step-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .cta-section {
+            background: var(--primary);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .phone-big {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            display: block;
+            margin: 1.5rem 0;
+        }
+
+        footer {
+            background: #1a202c;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-nav a {
+            color: #a0aec0;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero-split { grid-template-columns: 1fr; }
+            .hero-image { min-height: 300px; }
+            .hero-content { padding: 2rem; }
+            .comparison-grid { grid-template-columns: 1fr; }
+            .steps-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">H</div>
+                Hemrent
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Hem</a></li>
+                <li><a href="dodsbo-kopes.html">Dödsbo köpes</a></li>
+                <li><a href="dodsbo-saljes.html">Sälja dödsbo</a></li>
+                <li><a href="flyttstadning.html">Flyttstädning</a></li>
+                <li><a href="dodsbo-sanering.html">Sanering</a></li>
+                <li><a href="boka.html" class="cta-button">Boka hembesök</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero-split">
+        <div class="hero-content">
+            <h1>Sälj dödsboet enkelt och tryggt</h1>
+            <p class="lead">Vi köper hela eller delar av dödsbon i Stockholms län – snabbt, tryggt och utan dolda avgifter eller provisioner.</p>
+            
+            <ul class="benefit-list">
+                <li>Vi köper hela eller delar av dödsboet – betalt samma dag</li>
+                <li>Inga provisioner eller slagavgifter (som hos auktionsfirmor)</li>
+                <li>Gratis hembesök och värdering</li>
+                <li>Vi tar hand om allt: värdering, tömning, städning</li>
+                <li>Samma dag betalning – slipp 14-30 dagars väntan</li>
+                <li>Samarbetar med Stockholms stad och advokater</li>
+            </ul>
+
+            <a href="tel:087519404" class="cta-button" style="font-size: 1.1rem; padding: 1rem 2rem; align-self: flex-start;">
+                Ring 08-751 94 04
+            </a>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">Öppet alla dagar 8-18</p>
+        </div>
+        <div class="hero-image"></div>
+    </section>
+
+    <section class="comparison-section">
+        <div class="container">
+            <h2 class="section-title">Auktion vs. Hemrent – Se skillnaden</h2>
+            
+            <div class="comparison-grid">
+                <div class="comparison-card negative">
+                    <h3>❌ Auktionsfirma</h3>
+                    <ul>
+                        <li>Du betalar 15–20% provision</li>
+                        <li>Slagavgifter 50-250 kr per sålt föremål</li>
+                        <li>Osäker försäljning – många objekt säljs inte</li>
+                        <li>Lång väntetid på pengarna (14-30 dagar)</li>
+                        <li>Mindre betalt i slutändan</li>
+                    </ul>
+                </div>
+
+                <div class="comparison-card positive">
+                    <h3>✅ Hemrent</h3>
+                    <ul>
+                        <li>Vi betalar marknadspriset direkt</li>
+                        <li>Inga avgifter eller provisioner</li>
+                        <li>Garanterad försäljning av hela bohaget</li>
+                        <li>Pengar på kontot samma dag eller dagen efter</li>
+                        <li>Enkelt, tryggt och helt utan risk</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 12px; margin-top: 3rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+                <p style="font-size: 1.1rem; text-align: center; font-style: italic; color: var(--text);">
+                    <strong>Exempel:</strong> Du säljer en figur på auktion för 300 kr. Efter auktionsfirmans avgifter får du endast 50-150 kr. Hos Hemrent får du hela marknadsvärdet direkt.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-steps">
+        <div class="container">
+            <h2 class="section-title">Så fungerar det</h2>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Kostnadsfritt hembesök</h3>
+                    <p>Vi går igenom bohaget och värderar säljbara objekt. Tar 30-60 minuter.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Tydlig offert</h3>
+                    <p>Du ser direkt vad du får betalt. Inga dolda avgifter.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Snabb hantering</h3>
+                    <p>Vi tömmer bostaden, fraktar bort grovsopor, sanerar och städar.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Direktbetalning</h3>
+                    <p>Pengarna på kontot direkt eller dagen efter.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem; background: var(--bg-cream); padding: 3rem; border-radius: 16px;">
+                <h3 style="color: var(--primary); margin-bottom: 1rem; text-align: center;">Vi löser allt – du behöver bara kontakta oss</h3>
+                <div style="column-count: 2; column-gap: 3rem;">
+                    <ul style="list-style: none; margin-top: 1rem;">
+                        <li style="padding: 0.5rem 0;">✓ Värdering och köp av antikviteter, konst och möbler</li>
+                        <li style="padding: 0.5rem 0;">✓ Ömtåliga transporter</li>
+                        <li style="padding: 0.5rem 0;">✓ Tömning och bortforsling av bohag</li>
+                        <li style="padding: 0.5rem 0;">✓ Flyttstädning med skriftlig garanti</li>
+                        <li style="padding: 0.5rem 0;">✓ Sanering av lukt och rök</li>
+                        <li style="padding: 0.5rem 0;">✓ Återvinning och miljöhantering</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Boka gratis värdering idag</h2>
+        <p>Vill du sälja ett dödsbo i Stockholm? Kontakta oss för en gratis värdering.</p>
+        <a href="tel:087519404" class="phone-big">08-751 94 04</a>
+        <p>Vi svarar alla dagar 8–18</p>
+        <a href="boka.html" class="cta-button" style="margin-top: 2rem;">Eller boka hembesök online</a>
+    </section>
+
+    <footer>
+        <div class="footer-nav">
+            <a href="index.html">Hem</a>
+            <a href="dodsbo-kopes.html">Dödsbo köpes</a>
+            <a href="flyttstadning.html">Flyttstädning</a>
+            <a href="dodsbo-sanering.html">Sanering</a>
+            <a href="kontakt.html">Kontakt</a>
+        </div>
+        <p>&copy; 2024 Hemrent AB | Dödsboexperten i Stockholm sedan 1996</p>
+    </footer>
+</body>
+</html>

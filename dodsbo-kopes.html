@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dödsbo Köpes Stockholm | Snabb Betalning & Tömning | Hemrent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --primary-light: #2c5282;
+            --accent: #d4a574;
+            --accent-hover: #b88d5e;
+            --text: #2d3748;
+            --text-light: #718096;
+            --bg-cream: #faf8f5;
+            --border: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .cta-button {
+            background: var(--accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .page-hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-hero p.lead {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .trustpills {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .pill {
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .intro-text {
+            font-size: 1.25rem;
+            color: var(--text);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin: 2.5rem 0 1rem;
+        }
+
+        h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .warning-box {
+            background: #fff5f5;
+            border-left: 4px solid #f56565;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .warning-box strong {
+            color: #c53030;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box {
+            background: var(--bg-cream);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .payment-card {
+            background: white;
+            border: 2px solid var(--border);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .payment-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .payment-card h4 {
+            color: var(--primary);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .payment-card.positive {
+            border-color: var(--accent);
+            background: #fffaf5;
+        }
+
+        .big-num {
+            font-size: 2rem;
+            color: var(--accent);
+            font-weight: 700;
+            display: block;
+            margin: 1rem 0;
+        }
+
+        .process-detail {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .process-detail h3 {
+            margin-top: 0;
+            color: var(--accent);
+        }
+
+        .cta-box {
+            background: var(--primary);
+            color: white;
+            padding: 3rem;
+            border-radius: 16px;
+            text-align: center;
+            margin: 4rem 0;
+        }
+
+        .cta-box h2 {
+            color: white !important;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #1a202c;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 { font-size: 2rem; }
+            .payment-options { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">H</div>
+                Hemrent
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Hem</a></li>
+                <li><a href="dodsbo-kopes.html">Dödsbo köpes</a></li>
+                <li><a href="dodsbo-saljes.html">Sälja dödsbo</a></li>
+                <li><a href="flyttstadning.html">Flyttstädning</a></li>
+                <li><a href="dodsbo-sanering.html">Sanering</a></li>
+                <li><a href="boka.html" class="cta-button">Boka hembesök</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-hero">
+        <h1>Dödsbo bohag köpes</h1>
+        <p class="lead">Vi tömmer, rensar ut dödsbon och städar. Vi köper hela eller delar av dödsbon utan avgifter och provisioner. Snabb betalning garanterad.</p>
+        <div class="trustpills">
+            <span class="pill">✓ 5000+ nöjda kunder</span>
+            <span class="pill">✓ 28 års erfarenhet</span>
+            <span class="pill">✓ Stockholms Stad</span>
+        </div>
+    </header>
+
+    <main class="content">
+        <p class="intro-text">
+            Dödsbon köpes av Stockholms bästa dödsbo uppköpare. Sedan 1996 har vi med vår breda expertis och kunskap hjälpt över 5000 kunder. Vi har ett antal värderingsmän med kunskap inom antikviteter och övriga andrahands möbler och prylar.
+        </p>
+
+        <div class="info-box">
+            <strong>Ett kvitto på vårt goda arbete:</strong> Stockholms Stad och diverse stadsdelsförvaltningar anlitar oss för värdering och tömning/städning av dödsbon. Ett tiotals advokater, jurister, godemän och bostadsrättsföreningar rekommenderar oss till sina kunder.
+        </div>
+
+        <h2>Innan du säljer dödsboet på auktion – tänk om!</h2>
+        
+        <p>Auktionsfirmor är privatägda och vinstdrivande företag. Deras sätt att arbeta är enkelt: att dra in intäkter genom att sälja någon annans egendom och ta ut provisioner från både köpare och säljare.</p>
+
+        <div class="warning-box">
+            <strong>Auktionsfallgroparna:</strong>
+            Auktionsfirma sätter ett utropspris (uppskattat värde) för ett föremål, men ingen lägger bud på internetauktionen. Varan blir osåld. Eller den klubbas för ett pris under uppskattning? Dessutom betalar du provisioner mellan 15-20% och slagavgifter mellan 50-250 kr för varje sålt föremål.
+        </div>
+
+        <h3>Exempel på auktionskostnader:</h3>
+        <p>Låt oss säga att du säljer en figur på auktion för 300 kr. Du kommer att få endast 50-150 kr efter auktionsfirmans avgifter. Observera att man betalar provisioner och hantering/slagavgifter för <strong>varje sålt föremål</strong>. Genom att sälja hos oss slipper du även 14-30 dagars väntetider för utbetalning.</p>
+
+        <h2>Vårt arbetsätt när vi köper dödsboet</h2>
+        
+        <div class="process-detail">
+            <h3>1. Kostnadsfritt hembesök</h3>
+            <p>Vi börjar alltid med ett kostnadsfritt hembesök och informerar dig om våra tjänster för dödsbon. Vi räknar ett pris för värdet på säljbara prylar/möbler/antikviteter och markerar dessa föremål (ni får betalt för dessa saker).</p>
+            <p>Hembesöket tar 30-60 minuter. Väljer du oss som leverantör lånar vi ett ex av bostadsnycklar och skriver ett avtal. Vi påbörjar alltid efter ditt klartecken.</p>
+        </div>
+
+        <div class="process-detail">
+            <h3>2. Sortering och välgörenhet</h3>
+            <p>Första dagen av uppdraget sorterar vi säljbara och icke säljbara saker. Vi försöker lämna icke säljbara men användbara saker till välgörenhetsorganisationer.</p>
+        </div>
+
+        <div class="process-detail">
+            <h3>3. Tömning och återvinning</h3>
+            <p>I nästa steg transporterar vi allt annat skräp och grovsopor (tunga slitna möbler, bokhyllor, soffor, sängar, gamla slitna kläder, textiler, köksredskap) till återvinningscentraler.</p>
+        </div>
+
+        <div class="process-detail">
+            <h3>4. Flyttstädning med garanti</h3>
+            <p>Till slut ordnar vi det sista med en ordentlig flyttstädning med skriftlig garanti. Som tilläggstjänst kan vi hjälpa till om du behöver flytta dina och anhörigas saker.</p>
+        </div>
+
+        <h2>Så här blir du betalad</h2>
+        
+        <div class="payment-options">
+            <div class="payment-card positive">
+                <h4>💰 Vi betalar dig</h4>
+                <span class="big-num">+ PENGAR</span>
+                <p>Vi betalar er mellanskillnaden då vi anser att lösöret har ett högre värde än vad kostnaderna (bortforsling av grovsopor + flyttstädning) är.</p>
+            </div>
+            
+            <div class="payment-card">
+                <h4>📄 Du betalar oss</h4>
+                <span class="big-num">FAKTURA</span>
+                <p>Vi fakturerar er/dödsboet mellanskillnaden då vi anser att lösöret har ett lägre värde än vad kostnaderna (bortforsling av grovsopor + flyttstädning) är.</p>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <strong>Kvalitetsgaranti:</strong> Självklart har vi kvalitetsgaranti. Skulle hyresvärden/köparen/fastighetsägaren inte vara nöjd med städningen så kommer vi tillbaka och åtgärdar eventuella synpunkter utan kostnad.
+        </div>
+
+        <p>Vi har tusentals nöjda kunder genom åren så tveka inte att kontakta oss. Vi har 28 års erfarenhet inom alla dödsbotjänster. Vi har ansvarsförsäkring, är godkända av Skatteverket och registrerade på Bolagsverket.</p>
+
+        <p><strong style="color: var(--primary); font-size: 1.1rem;">Anlita den bästa firman för dödsbotömning. Inte den billigaste. Det lönar sig i slutändan.</strong></p>
+
+        <div class="cta-box">
+            <h2>Boka gratis värdering idag</h2>
+            <p>Kundservice bemannad alla dagar mellan klockan 8:00 – 18:00</p>
+            <a href="tel:087519404" class="cta-button" style="font-size: 1.2rem; padding: 1rem 2.5rem; margin-top: 1rem;">
+                Ring 08-751 94 04
+            </a>
+            <br><br>
+            <a href="boka.html" style="color: var(--accent);">Eller boka online →</a>
+        </div>
+
+        <p style="text-align: center; color: var(--text-light); margin-top: 2rem;">
+            Vi kallar det <strong>"En firma som levererar alla tjänster"</strong>. Skippa kontakten med många olika firmor för olika tjänster. Ring oss redan idag.
+        </p>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Hemrent AB | Dödsboexperten sedan 1996 | 08-751 94 04</p>
+    </footer>
+</body>
+</html>

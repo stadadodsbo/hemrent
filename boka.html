@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boka Kostnadsfritt Hembesök | Hemrent Stockholm</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --primary-light: #2c5282;
+            --accent: #d4a574;
+            --accent-hover: #b88d5e;
+            --text: #2d3748;
+            --text-light: #718096;
+            --bg-cream: #faf8f5;
+            --border: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: var(--bg-cream);
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .cta-button {
+            background: var(--accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .booking-hero {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            text-align: center;
+            background: white;
+        }
+
+        .booking-hero h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .booking-hero p {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .booking-container {
+            max-width: 800px;
+            margin: 2rem auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .form-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+
+        .radio-option label {
+            display: block;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            border-color: var(--accent);
+            background: #fffaf5;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        .info-sidebar {
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .phone-alternative {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+        }
+
+        .phone-alternative a {
+            color: var(--accent);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: block;
+            margin: 0.5rem 0;
+        }
+
+        footer {
+            background: #1a202c;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .booking-hero h1 { font-size: 2rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .info-sidebar { grid-template-columns: 1fr; }
+            .radio-group { flex-direction: column; }
+            .form-card { padding: 1.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">H</div>
+                Hemrent
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Hem</a></li>
+                <li><a href="dodsbo-kopes.html">Dödsbo köpes</a></li>
+                <li><a href="dodsbo-saljes.html">Sälja dödsbo</a></li>
+                <li><a href="flyttstadning.html">Flyttstädning</a></li>
+                <li><a href="dodsbo-sanering.html">Sanering</a></li>
+                <li><a href="boka.html" class="cta-button">Boka hembesök</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="booking-hero">
+        <h1>Boka kostnadsfritt hembesök</h1>
+        <p>Fyll i formuläret nedan så kontaktar vi dig inom 24 timmar för att boka ett hembesök som passar dig. Besöket är helt förpliktelselöst.</p>
+    </header>
+
+    <div class="booking-container">
+        <div class="form-card">
+            <form id="bookingForm" onsubmit="handleSubmit(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fname">Förnamn</label>
+                        <input type="text" id="fname" name="fname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lname">Efternamn</label>
+                        <input type="text" id="lname" name="lname" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">E-post</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Telefon</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Adress för hembesök</label>
+                    <input type="text" id="address" name="address" placeholder="Gatuadress, postnummer, ort" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Vad behöver du hjälp med? (välj ett eller flera)</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.5rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" name="service" value="vardering"> Värdering av dödsbo
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" name="service" value="tomning"> Tömning av dödsbo
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" name="service" value="flyttstadning"> Flyttstädning
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" name="service" value="sanering"> Sanering
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" name="service" value="bortforsling"> Bortforsling
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" name="service" value="annat"> Annat
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Storlek på bostad (ungefärligt)</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="size1" name="size" value="lgh_small" required>
+                            <label for="size1">Liten lägenhet<br><small>1-2 rum</small></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="size2" name="size" value="lgh_medium">
+                            <label for="size2">Mellan lägenhet<br><small>3-4 rum</small></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="size3" name="size" value="lgh_large">
+                            <label for="size3">Stor lägenhet<br><small>5+ rum</small></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="size4" name="size" value="villa">
+                            <label for="size4">Villa/Radhus<br><small>Hus</small></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Önskat datum (valfritt)</label>
+                        <input type="date" id="date" name="date">
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Önskad tid (valfritt)</label>
+                        <select id="time" name="time">
+                            <option value="">Välj tid...</option>
+                            <option value="morning">Förmiddag (8-12)</option>
+                            <option value="afternoon">Eftermiddag (12-17)</option>
+                            <option value="evening">Kväll (17-18)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Övrig information</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Beskriv kort vad som behöver göras eller ställ frågor här..."></textarea>
+                </div>
+
+                <button type="submit" class="cta-button submit-btn">
+                    Skicka bokningsförfrågan
+                </button>
+                
+                <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">
+                    Vi kontaktar dig inom 24 timmar för att bekräfta tiden.
+                </p>
+            </form>
+
+            <div id="successMessage" style="display: none; text-align: center; padding: 2rem;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">✓</div>
+                <h2 style="color: var(--primary); margin-bottom: 1rem;">Tack för din bokning!</h2>
+                <p>Vi har mottagit din förfrågan och kontaktar dig inom 24 timmar för att bekräfta hembesöket.</p>
+                <p style="margin-top: 2rem;">
+                    <a href="index.html" class="cta-button">Tillbaka till startsidan</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="info-sidebar">
+            <div class="info-card">
+                <div class="info-icon">📅</div>
+                <h3>När passar det?</h3>
+                <p>Vi erbjuder hembesök alla dagar mellan 08:00-18:00 efter överenskommelse.</p>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">⏱️</div>
+                <h3>Hur lång tid tar det?</h3>
+                <p>Ett hembesök tar vanligtvis 30-60 minuter beroende på omfattningen.</p>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">💡</div>
+                <h3>Vad händer sen?</h3>
+                <p>Vi återkommer med en detaljerad offert inom 24 timmar efter besöket.</p>
+            </div>
+        </div>
+
+        <div class="phone-alternative">
+            <p>Eller ring oss direkt för snabbare bokning</p>
+            <a href="tel:087519404">08-751 94 04</a>
+            <p style="font-size: 0.9rem; opacity: 0.9;">Alla dagar 08:00-18:00</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Hemrent AB | Organisationsnummer: 556xxx-xxxx</p>
+    </footer>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            // Simulate form submission
+            const form = document.getElementById('bookingForm');
+            const success = document.getElementById('successMessage');
+            
+            // In a real implementation, you would send data to server here
+            
+            form.style.display = 'none';
+            success.style.display = 'block';
+            
+            // Scroll to top of form
+            document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Set min date to today
+        document.getElementById('date').min = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>
